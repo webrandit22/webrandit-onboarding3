@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We Brand It — Client Meta Onboarding Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #060c1c;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --blue: #3b7fff;
+      --blue-light: #6fa3ff;
+      --blue-dim: rgba(59,127,255,0.15);
+      --blue-border: rgba(59,127,255,0.25);
+      --text: #f0f4ff;
+      --muted: #8a9bbf;
+      --card-bg: #ffffff;
+      --card-text: #111827;
+      --card-muted: #6b7280;
+      --card-blue: #2563eb;
+      --card-blue-bg: #eff6ff;
+      --card-blue-border: #bfdbfe;
+      --card-sub: #f9fafb;
+      --card-border: #e5e7eb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+      line-height: 1.6;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,127,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,127,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    .header { text-align: center; margin-bottom: 64px; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-light);
+      font-family: 'Sora', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .header-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── FEATURE CARDS ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--blue-border);
+      background: rgba(59,127,255,0.06);
+    }
+
+    .feature-card .icon { font-size: 28px; margin-bottom: 14px; }
+
+    .feature-card h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+    /* ── PROCESS BANNER ── */
+    .process {
+      background: linear-gradient(135deg, #1a3aff 0%, #3b5bdb 50%, #5c2ddb 100%);
+      border-radius: 24px;
+      padding: 40px 32px;
+      margin-bottom: 48px;
+      box-shadow: 0 20px 60px rgba(59,90,255,0.3);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .process-item .num { font-size: 40px; margin-bottom: 10px; }
+
+    .process-item h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .process-item p { color: rgba(255,255,255,0.7); font-size: 13px; }
+
+    /* ── STEPS ── */
+    .steps { display: flex; flex-direction: column; gap: 12px; }
+
+    details {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      transition: box-shadow 0.25s;
+    }
+
+    details[open] { box-shadow: 0 8px 40px rgba(59,127,255,0.18); }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 32px;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: #f9fafb; }
+
+    .summary-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .step-label {
+      font-family: 'Sora', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--card-blue);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    summary h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 800;
+      color: var(--card-text);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .step-simple { color: var(--card-muted); font-size: 16px; line-height: 1.6; max-width: 680px; }
+
+    .chevron {
+      font-size: 24px;
+      color: var(--card-blue);
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: transform 0.3s;
+      line-height: 1;
+    }
+
+    details[open] .chevron { transform: rotate(180deg); }
+
+    /* ── STEP BODY ── */
+    .step-body {
+      border-top: 1px solid var(--card-border);
+      padding: 32px;
+      background: var(--card-sub);
+    }
+
+    .step-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .step-cols { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .panel h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--card-text);
+      margin-bottom: 18px;
+    }
+
+    /* client steps */
+    .client-steps { display: flex; flex-direction: column; gap: 10px; }
+
+    .client-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--card-blue-bg);
+      border: 1px solid var(--card-blue-border);
+      border-radius: 12px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--card-blue);
+      color: #fff;
+      font-family: 'Sora', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .client-step p { color: var(--card-text); font-size: 15px; line-height: 1.55; }
+
+    /* agency panel */
+    .agency-text { color: #374151; font-size: 16px; line-height: 1.65; }
+
+    /* details panel */
+    .detail-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .detail-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f9fafb;
+      border-radius: 10px;
+    }
+
+    .detail-dot { color: var(--card-blue); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .detail-item p { color: #374151; font-size: 14px; line-height: 1.6; }
+
+    .right-col { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ── BOTTOM GRID ── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    @media (max-width: 640px) { .bottom-grid { grid-template-columns: 1fr; } }
+
+    .danger-box {
+      background: rgba(239,68,68,0.07);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 24px;
+      padding: 36px;
+    }
+
+    .danger-box h2, .safe-box h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .danger-box h2 { color: #fca5a5; }
+
+    .safe-box {
+      background: rgba(34,197,94,0.07);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 24px;
+      padding: 36px;
+    }
+
+    .safe-box h2 { color: #86efac; }
+
+    .list-item {
+      padding: 14px 18px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .list-item:last-child { margin-bottom: 0; }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .info-box h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .info-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 640px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+
+    @media (max-width: 500px) { .info-cards { grid-template-columns: 1fr; } }
+
+    .info-card {
+      background: rgba(0,0,0,0.25);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-card .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-card .value { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; word-break: break-all; }
+
+    .info-note { color: var(--muted); font-size: 15px; max-width: 580px; margin: 0 auto; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      body { padding: 32px 16px 60px; }
+      summary { padding: 24px; }
+      .step-body { padding: 24px; }
+      .process { padding: 28px 20px; }
+      .info-box { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="badge">We Brand It — Client Meta Onboarding Portal</div>
+      <h1>Meta Business Setup &amp; Access</h1>
+      <p class="header-sub">
+        A simplified onboarding system designed to help clients securely connect
+        their Meta Business assets with We Brand It while maintaining full ownership,
+        billing control, and account privacy.
+      </p>
+    </div>
+
+    <!-- FEATURE CARDS -->
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">🏢</div>
+        <h2>Client Owns Everything</h2>
+        <p>Your business remains the legal owner of all assets including pages, billing, ad accounts, pixels, and domains. Even if some of those assets have not been created yet, they will still belong to your business once created.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤝</div>
+        <h2>We Manage Everything</h2>
+        <p>Once access is granted, We Brand It handles campaign setup, tracking, optimization, reporting, and technical organization.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔒</div>
+        <h2>No Password Sharing</h2>
+        <p>Everything is managed through secure Meta Partner Access. Clients never need to share personal Facebook passwords.</p>
+      </div>
+    </div>
+
+    <!-- PROCESS BANNER -->
+    <div class="process">
+      <div class="process-grid">
+        <div class="process-item">
+          <div class="num">1️⃣</div>
+          <h3>You Create Your Business</h3>
+          <p>Owns account &amp; billing</p>
+        </div>
+        <div class="process-item">
+          <div class="num">2️⃣</div>
+          <h3>You Grant Access</h3>
+          <p>Secure partner permissions</p>
+        </div>
+        <div class="process-item">
+          <div class="num">3️⃣</div>
+          <h3>We Configure Assets</h3>
+          <p>Tracking, setup &amp; structure</p>
+        </div>
+        <div class="process-item">
+          <div class="num">4️⃣</div>
+          <h3>We Launch Campaigns</h3>
+          <p>Scaling &amp; optimization</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps" id="steps-container"></div>
+
+    <!-- BOTTOM GRID -->
+    <div class="bottom-grid">
+      <div class="danger-box">
+        <h2>❌ What Clients Should NEVER Do</h2>
+        <div class="list-item">Share personal Facebook passwords</div>
+        <div class="list-item">Run multiple businesses from one ad account</div>
+        <div class="list-item">Use employee personal cards for business ads</div>
+        <div class="list-item">Remove admin access without understanding asset ownership</div>
+      </div>
+      <div class="safe-box">
+        <h2>✅ Final Recommended Structure</h2>
+        <div class="list-item">You own your Business Portfolio</div>
+        <div class="list-item">You own your billing and payment methods</div>
+        <div class="list-item">We Brand It receives secure partner access</div>
+        <div class="list-item">We Brand It manages campaigns, tracking, reporting, and scaling</div>
+      </div>
+    </div>
+
+    <!-- INFO BOX -->
+    <div class="info-box">
+      <h2>We Brand It Business Information</h2>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="label">Agency Name</div>
+          <div class="value">We Brand It</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Business Portfolio ID</div>
+          <div class="value">1374734740511541</div>
+        </div>
+      </div>
+      <p class="info-note">Clients maintain full ownership of all assets while We Brand It securely manages advertising and growth infrastructure.</p>
+    </div>
+
+  </div>
+
+  <script>
+    const steps = [
+      {
+        title: "Step 1 — Create Your Meta Business Portfolio",
+        simple: "Client creates their official Meta Business Portfolio so they legally own all business assets and billing.",
+        agency: "We Brand It will help organize and configure everything after access is granted.",
+        client: [
+          "Go to: https://business.facebook.com/overview",
+          "Click 'Create Account'",
+          "Enter business name",
+          "Enter your real business email",
+          "Click Submit",
+          "Verify email if prompted"
+        ],
+        details: [
+          "Use the REAL business name, not a nickname.",
+          "Use a business email if possible (example: hello@yourbusiness.com).",
+          "This is NOT the same as a personal Facebook account.",
+          "The business owner should create this from their own Facebook login.",
+          "Do not share personal passwords with agencies or employees."
+        ]
+      },
+      {
+        title: "Step 2 — Add Payment Method",
+        simple: "Client adds their payment method so all ad spend remains fully owned and controlled by them.",
+        agency: "We Brand It will never require your Facebook password or personal financial login.",
+        client: [
+          "Go to: https://business.facebook.com/settings/payment-methods",
+          "Click 'Add Payment Method'",
+          "Add your debit/credit card or bank",
+          "Set it as primary"
+        ],
+        details: [
+          "Your business always maintains ownership of billing.",
+          "You can remove agency access anytime.",
+          "Do NOT add personal employee cards.",
+          "Use a card tied to the business if possible."
+        ]
+      },
+      {
+        title: "Step 3 — Add We Brand It As Your Partner",
+        simple: "This securely gives We Brand It permission to fully manage your advertising assets without taking ownership.",
+        agency: "This is the most important step. After this, we can handle nearly all technical setup for you.",
+        client: [
+          "Go to: https://business.facebook.com/settings/partners",
+          "Click 'Add'",
+          "Select 'Give a partner access to your assets'",
+          "Enter We Brand It's Business ID:",
+          "1374734740511541",
+          "Click Next"
+        ],
+        details: [
+          "This does NOT transfer ownership.",
+          "Your business remains the owner of all pages, ad accounts, pixels, and billing.",
+          "This only grants management access.",
+          "You can remove our access at any time. If you do not yet have ad accounts or pixels created, you can still add We Brand It as a partner first so we can help build and organize those assets for you."
+        ]
+      },
+      {
+        title: "Step 4 — Select Assets To Share",
+        simple: "Client selects which assets We Brand It can manage.",
+        agency: "We recommend granting full control for operational efficiency.",
+        client: [
+          "Turn ON your Facebook Page",
+          "Turn ON your Instagram account",
+          "Turn ON Ad Accounts",
+          "Turn ON Pixels if available",
+          "IMPORTANT: Grant FULL CONTROL for all shared assets so We Brand It can properly configure and manage everything for you",
+          "Click Save / Assign"
+        ],
+        details: [
+          "If ad accounts, pixels, or other advertising assets do not exist yet, that's completely okay — many businesses are setting this up for the first time. You may not see options for assets that haven't been created yet, and that is normal.",
+          "Most businesses only need to complete Steps 1–4. After access is granted, We Brand It can usually create and organize the remaining advertising assets for you inside your business portfolio.",
+          "After this point, We Brand It can usually handle technical setup internally."
+        ]
+      },
+      {
+        title: "Step 5 — We Brand It Handles Technical Setup",
+        simple: "After access is granted, our team completes the advanced setup.",
+        agency: "This is where we build the infrastructure needed for advertising and tracking.",
+        client: [
+          "No action needed unless requested",
+          "We may request website or domain access later if needed"
+        ],
+        details: [
+          "We create ad accounts if needed. We create Meta Pixels and tracking systems if needed. We connect Instagram properly.",
+          "We organize ad account structure.",
+          "We install Meta Pixel & Conversion Tracking.",
+          "We verify domains if needed.",
+          "We build campaigns, reporting, and analytics.",
+          "We maintain organized asset management for scalability."
+        ]
+      }
+    ];
+
+    function buildSteps() {
+      const container = document.getElementById('steps-container');
+      steps.forEach((step, index) => {
+        const el = document.createElement('details');
+
+        const clientStepsHTML = step.client.map((item, i) => `
+          <div class="client-step">
+            <div class="step-num">${i + 1}</div>
+            <p>${item}</p>
+          </div>
+        `).join('');
+
+        const detailsHTML = step.details.map(d => `
+          <div class="detail-item">
+            <div class="detail-dot">•</div>
+            <p>${d}</p>
+          </div>
+        `).join('');
+
+        el.innerHTML = `
+          <summary>
+            <div class="summary-inner">
+              <div>
+                <div class="step-label">Setup Step ${index + 1}</div>
+                <h2>${step.title}</h2>
+                <p class="step-simple">${step.simple}</p>
+              </div>
+              <div class="chevron">⌄</div>
+            </div>
+          </summary>
+          <div class="step-body">
+            <div class="step-cols">
+              <div class="panel">
+                <h3>✅ What You Need To Do</h3>
+                <div class="client-steps">${clientStepsHTML}</div>
+              </div>
+              <div class="right-col">
+                <div class="panel">
+                  <h3>🛠️ What We Brand It Handles</h3>
+                  <p class="agency-text">${step.agency}</p>
+                </div>
+                <div class="panel">
+                  <h3>📘 Important Details &amp; Best Practices</h3>
+                  <div class="detail-list">${detailsHTML}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(el);
+      });
+    }
+
+    buildSteps();
+  </script>
+</body>
+</html>
